@@ -9,4 +9,4 @@ Order book / matching engine. Fall: Java. Winter break: rewrite in C++.
 - 2026-11-01: OrderBook with price-time matching (linear scan); tested partial fill and multi-level fill.
 - 2026-11-21: OrderBook with cancelOrder and printBook; tested cancel of bid, ask, already-filled and unknown id.
 - 2026-11-22: MyLinkedList (doubly linked, int) in datastructures/linkedlist; fuzz-tested against java.util.LinkedList (2,000 random sequences). removeFirst is O(1): 400,000 removals took under 1 ms vs 6,776 ms for ArrayList.remove(0). Codeforces part skipped this session.
--2026-12-20: cancelOrder now uses HashMap if -> order; added test: cancel then send opposite order at same price, no trade. Added English comments to all classes.
+- 2026-12-20: cancelOrder now uses HashMap id -> order; added test: cancel then send opposite order at same price, no trade. Added English comments to all classes.
