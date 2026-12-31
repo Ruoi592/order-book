@@ -56,5 +56,34 @@ public class Main {
         book.addOrder(new Order(8, Order.Side.SELL, 5000, 20, 8));
         // Expected: ASKS 8 5000 20, 5 5040 10 | BIDS empty
         book.printBook();
+
+        // --- Price-level book tests (2026-12-19) ---
+        System.out.println("--- price levels ---");
+        OrderBook book2 = new OrderBook();
+        // Three BUYs at the same price form one level (FIFO: 10, 11, 12),
+        // plus one BUY at a lower price.
+        book2.addOrder(new Order(10, Order.Side.BUY, 5000, 10, 10));
+        book2.addOrder(new Order(11, Order.Side.BUY, 5000, 20, 11));
+        book2.addOrder(new Order(12, Order.Side.BUY, 5000, 30, 12));
+        book2.addOrder(new Order(13, Order.Side.BUY, 4990, 5, 13));
+        System.out.println("bestBid: " + book2.bestBid());           // 5000
+        System.out.println("bestAsk: " + book2.bestAsk());           // -1 (no asks)
+
+        // Cancel from the MIDDLE of a level.
+        System.out.println("cancel 11: " + book2.cancelOrder(11));    // true
+        // Expected BIDS: 10 5000 10, 12 5000 30, 13 4990 5
+        book2.printBook();
+
+        // Time priority inside a level: order 10 (older) trades before 12.
+        // SELL 15 @ 4990 -> TRADE 10 @ 5000 (order 10 gone), TRADE 5 @ 5000 (order 12 has 25 left)
+        book2.addOrder(new Order(14, Order.Side.SELL, 4990, 15, 14));
+
+        // Sweep two levels; each level must disappear once it is empty.
+        // SELL 30 @ 4990 -> TRADE 25 @ 5000, TRADE 5 @ 4990, nothing rests.
+        book2.addOrder(new Order(15, Order.Side.SELL, 4990, 30, 15));
+        System.out.println("bestBid: " + book2.bestBid());           // -1 (both levels removed)
+        System.out.println("cancel 12: " + book2.cancelOrder(12));    // false (already filled)
+        // Expected: ASKS empty | BIDS empty
+        book2.printBook();
     }
 }
