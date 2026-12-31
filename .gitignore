@@ -25,3 +25,7 @@ replay_pid*
 out/*.class
 bin/
 .DS_Store
+
+# C++ build output
+cpp/orderbook
+cpp/*.o
